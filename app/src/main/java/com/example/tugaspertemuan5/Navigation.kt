@@ -11,6 +11,7 @@ fun Navigation(){
     NavHost(navController = navController, startDestination = "beranda"){
         composable("beranda") { BerandaScreen(navController) }
         composable("formulir") { FormulirScreen(navController) }
+        composable("list") { ListScreen(navController) }
 
     }
 
