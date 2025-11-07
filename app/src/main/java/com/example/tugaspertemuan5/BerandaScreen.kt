@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -48,6 +49,10 @@ fun BerandaScreen(navController: NavController){
         Text("20230140224", color = Color.Black)
 
         Spacer(modifier = Modifier.height(32.dp))
+
+        Button(onClick = {navController.navigate("formulir")}) {
+            Text("submit")
+        }
 
     }
 
