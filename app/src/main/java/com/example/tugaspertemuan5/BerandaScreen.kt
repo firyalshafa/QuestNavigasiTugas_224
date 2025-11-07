@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
@@ -21,7 +22,8 @@ fun BerandaScreen(navController: NavController){
         horizontalAlignment = Alignment.CenterHorizontally
     ){
         Text(
-            text = "selamat datang"
+            text = "selamat datang",
+            color = Color(0xFF9C7AC5),
 
 
         )
