@@ -7,6 +7,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import java.net.URLEncoder
 
 @Composable
 fun FormulirScreen(navController: NavController) {
@@ -36,46 +37,61 @@ fun FormulirScreen(navController: NavController) {
             modifier = Modifier.fillMaxWidth()
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Jenis kelamin
+
         Text("Jenis Kelamin")
-        Row {
-            RadioButton(
-                selected = jenisKelamin == "Laki-laki",
-                onClick = { jenisKelamin = "Laki-laki" }
-            )
-            Text("Laki-laki")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            // Laki-laki
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = jenisKelamin == "Laki-laki",
+                    onClick = { jenisKelamin = "Laki-laki" }
+                )
+                Text("Laki-laki")
+            }
 
-            Spacer(modifier = Modifier.width(16.dp))
 
-            RadioButton(
-                selected = jenisKelamin == "Perempuan",
-                onClick = { jenisKelamin = "Perempuan" }
-            )
-            Text("Perempuan")
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = jenisKelamin == "Perempuan",
+                    onClick = { jenisKelamin = "Perempuan" }
+                )
+                Text("Perempuan")
+            }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Status perkawinan
+
         Text("Status Perkawinan")
-        Row {
-            RadioButton(selected = status == "Janda", onClick = { status = "Janda" })
-            Text("Janda")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceAround
+        ) {
+            // Janda
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = status == "Janda", onClick = { status = "Janda" })
+                Text("Janda")
+            }
 
-            Spacer(modifier = Modifier.width(16.dp))
+            // Lajang
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = status == "Lajang", onClick = { status = "Lajang" })
+                Text("Lajang")
+            }
 
-            RadioButton(selected = status == "Lajang", onClick = { status = "Lajang" })
-            Text("Lajang")
-
-            Spacer(modifier = Modifier.width(16.dp))
-
-            RadioButton(selected = status == "Duda", onClick = { status = "Duda" })
-            Text("Duda")
+            // Duda
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(selected = status == "Duda", onClick = { status = "Duda" })
+                Text("Duda")
+            }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Input alamat lengkap
         OutlinedTextField(
@@ -87,8 +103,19 @@ fun FormulirScreen(navController: NavController) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Tombol submit
-        Button(onClick = { navController.navigate("list") }) {
+        // Tombol submit (LOGIKA PENGIRIMAN DATA)
+        Button(
+            onClick = {
+                // Gunakan URLEncoder untuk memastikan spasi dan karakter lain terbaca di URL
+                val encodedNama = URLEncoder.encode(nama, "UTF-8")
+                val encodedAlamat = URLEncoder.encode(alamat, "UTF-8")
+
+                // Navigasi ke ListScreen dengan membawa data sebagai argumen
+                navController.navigate("list/$encodedNama/$jenisKelamin/$status/$encodedAlamat")
+            },
+            // Hanya izinkan submit jika nama dan alamat tidak kosong
+            enabled = nama.isNotBlank() && alamat.isNotBlank()
+        ) {
             Text("Submit")
         }
     }
