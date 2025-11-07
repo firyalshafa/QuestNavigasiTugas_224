@@ -21,6 +21,7 @@ fun BerandaScreen(navController: NavController){
         horizontalAlignment = Alignment.CenterHorizontally
     ){
         Text(
+            text = "selamat datang"
 
 
         )
