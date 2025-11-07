@@ -1,6 +1,7 @@
 package com.example.tugaspertemuan5
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
@@ -9,6 +10,7 @@ import androidx.navigation.NavController
 fun BerandaScreen(navController: NavController){
     Column (
         modifier = Modifier
+            .fillMaxSize()
     ){  }
 
 }
