@@ -38,7 +38,7 @@ fun BerandaScreen(navController: NavController){
         Spacer(modifier = Modifier.height(24.dp))
 
         Image(
-            painter = painterResource(id = R.drawable.jeno_logo),
+            painter = painterResource(id = R.drawable.kimi),
             contentDescription = "Logo",
             modifier = Modifier.size(150.dp)
         )
