@@ -2,7 +2,9 @@ package com.example.tugaspertemuan5
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,9 +30,8 @@ fun BerandaScreen(navController: NavController){
             color = Color(0xFF9C7AC5),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold
-
-
         )
+        Spacer(modifier = Modifier.height(24.dp))
     }
 
 }
