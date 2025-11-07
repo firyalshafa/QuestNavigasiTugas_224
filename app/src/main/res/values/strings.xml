@@ -2,4 +2,5 @@
     <string name="app_name">tugas pertemuan 5</string>
     <string name="beranda_title">Beranda</string>
     <string name="formulir_title">Formulir</string>
+    <string name="list_title">Daftar Item</string>
 </resources>
