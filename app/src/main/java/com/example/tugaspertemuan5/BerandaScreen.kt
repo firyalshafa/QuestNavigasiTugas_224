@@ -47,6 +47,8 @@ fun BerandaScreen(navController: NavController){
 
         Text("20230140224", color = Color.Black)
 
+        Spacer(modifier = Modifier.height(32.dp))
+
     }
 
 }
