@@ -43,6 +43,8 @@ fun BerandaScreen(navController: NavController){
         )
         Spacer(modifier = Modifier.height(24.dp))
 
+        Text("Firyal Shafa Salsabila", color = Color(0xFF9C7AC5))
+
     }
 
 }
