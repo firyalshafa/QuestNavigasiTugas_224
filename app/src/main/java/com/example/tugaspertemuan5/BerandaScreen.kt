@@ -45,6 +45,8 @@ fun BerandaScreen(navController: NavController){
 
         Text("Firyal Shafa Salsabila", color = Color(0xFF9C7AC5))
 
+        Text("20230140224", color = Color.Black)
+
     }
 
 }
