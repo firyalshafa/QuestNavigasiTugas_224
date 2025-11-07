@@ -9,8 +9,15 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 
+
 @Composable
-fun ListScreen(navController: NavController) {
+fun ListScreen(
+    navController: NavController,
+    nama: String,
+    jk: String,
+    status: String,
+    alamat: String
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -19,48 +26,48 @@ fun ListScreen(navController: NavController) {
     ) {
         // Judul halaman
         Text(
-            text = "List Daftar Peserta",
+            text = "Data Peserta", // Ubah judul agar lebih sesuai
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Data peserta 1
+        // Data peserta 1 - NAMA (Menggunakan data dari argumen)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("NAMA LENGKAP")
-                Text("Andrea Kimi Antonelli", fontStyle = FontStyle.Italic)
+                Text(nama, fontStyle = FontStyle.Italic)
             }
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Data peserta 2
+        // Data peserta 2 - JENIS KELAMIN (Menggunakan data dari argumen)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("JENIS KELAMIN")
-                Text("Laki-laki", fontStyle = FontStyle.Italic)
+                Text(jk, fontStyle = FontStyle.Italic)
             }
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Data peserta 3
+        // Data peserta 3 - STATUS PERKAWINAN (Menggunakan data dari argumen)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("STATUS PERKAWINAN")
-                Text("Lajang", fontStyle = FontStyle.Italic)
+                Text(status, fontStyle = FontStyle.Italic)
             }
         }
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Data peserta 4
+        // Data peserta 4 - ALAMAT (Menggunakan data dari argumen)
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("ALAMAT")
-                Text("Bologna, Italia", fontStyle = FontStyle.Italic)
+                Text(alamat, fontStyle = FontStyle.Italic)
             }
         }
 
@@ -76,12 +83,12 @@ fun ListScreen(navController: NavController) {
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        // Tombol ke formulir
+
         Button(
             onClick = { navController.navigate("formulir") },
             modifier = Modifier.fillMaxWidth(0.7f)
         ) {
-            Text("Formulir Pendaftaran")
+            Text("Formulir Pendaftaran Baru")
         }
     }
 }
