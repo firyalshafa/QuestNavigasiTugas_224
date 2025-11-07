@@ -10,6 +10,7 @@ fun Navigation(){
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = "beranda"){
         composable("beranda") { BerandaScreen(navController) }
+        composable("formulir") { FormulirScreen(navController) }
 
     }
 
