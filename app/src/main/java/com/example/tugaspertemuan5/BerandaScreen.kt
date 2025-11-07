@@ -41,6 +41,7 @@ fun BerandaScreen(navController: NavController){
             contentDescription = "Logo",
             modifier = Modifier.size(150.dp)
         )
+
     }
 
 }
