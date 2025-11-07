@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -26,6 +27,7 @@ fun BerandaScreen(navController: NavController){
             text = "selamat datang",
             color = Color(0xFF9C7AC5),
             fontSize = 28.sp,
+            fontWeight = FontWeight.Bold
 
 
         )
